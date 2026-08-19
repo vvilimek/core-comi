@@ -1067,7 +1067,7 @@ Each datastore returned is further qualified using the "ds" Link-Format attribut
 This attribute is set to the SID assigned to the datastore identity.
 When a unified datastore is implemented, the ds attribute is set to 1029 as
 specified in {{ietf-coreconf-sid}}.
-For other examples of datastores, see the Network Management Datastore Architecture (NMDA) {{RFC7950}}.
+For other examples of datastores, see the Network Management Datastore Architecture (NMDA) {{RFC8342}}.
 
 ~~~~ abnf
 link-extension    = ( "ds" "=" sid )
@@ -1191,7 +1191,7 @@ The following 'error-tag' and 'error-app-tag' are defined by the ietf-coreconf Y
 
   * error-app-tag 'duplicate' is returned by the CORECONF server when a client tries to create a duplicate list or leaf-list entry.
 
-* error-tag 'invalid-value' is returned by the CORECONF server when the CORECONF client tries to update or create a leaf with a value encoded using an invalid CBOR datatype or if the 'range', 'length', 'pattern' or 'require-instance' constrain is not fulfilled.
+* error-tag 'invalid-value' is returned by the CORECONF server when the CORECONF client tries to update or create a leaf with a value encoded using an invalid CBOR datatype or if the 'range', 'length', 'pattern' or 'require-instance' constraint is not fulfilled.
 
   * error-app-tag 'invalid-datatype' is returned by the CORECONF server when CBOR encoding does not follow the rules set by the YANG Build-In type or when the value is incompatible with it (e.g., a value greater than 127 for an int8, undefined enumeration).
 
@@ -1464,7 +1464,7 @@ module ietf-coreconf {
       "Returned by the CORECONF server when the CORECONF client tries
        to update or create a leaf with a value encoded using an
        invalid CBOR datatype or if the 'range', 'length',
-       'pattern' or 'require-instance' constrain is not
+       'pattern' or 'require-instance' constraint is not
        fulfilled.";
   }
 
@@ -1519,8 +1519,8 @@ module ietf-coreconf {
     base error-app-tag;
     description
       "Returned by the CORECONF server when the payload received
-       from the CORECONF client don't contain a well-formed CBOR
-       content as defined in [RFC8949] or don't
+       from the CORECONF client does not contain a well-formed CBOR
+       content as defined in [RFC8949] or does not
        comply with the CBOR structure defined within this
        document.";
   }
