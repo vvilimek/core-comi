@@ -316,30 +316,30 @@ They are encoded in CBOR
 based on the rules defined in {{Section 6.13.1 of -yang-cbor}}.
 
 
-## Media-Types {#media-type}
+## Media Types {#media-type}
 
-CORECONF uses Media-Types based on the YANG to CBOR mapping specified
+CORECONF uses Media Types based on the YANG to CBOR mapping specified
 in {{-yang-cbor}}.
 
-The following new Media-Types based on CBOR sequences {{-seq}} are defined in this document:
+The following new Media Types based on CBOR sequences {{-seq}} are defined in this document:
 
 application/yang-identifiers+cbor-seq:
 
-: This Media-Type represents a CBOR YANG document containing a list of instance-identifiers used to target specific data node instances within a datastore.
+: This Media Type represents a CBOR YANG document containing a list of instance-identifiers used to target specific data node instances within a datastore.
 
 : FORMAT: CBOR sequence of instance-identifiers
 
-: The message payload of Media-Type 'application/yang-identifiers+cbor-seq' is encoded using a CBOR sequence.
+: The message payload of Media Type 'application/yang-identifiers+cbor-seq' is encoded using a CBOR sequence.
   Each item of this CBOR sequence contains an instance-identifier encoded as defined in {{Section 6.13.1 of -yang-cbor}}.
 
 application/yang-instances+cbor-seq:
 
-: This Media-Type represents a CBOR YANG document containing a list of data node instances.
+: This Media Type represents a CBOR YANG document containing a list of data node instances.
   Each data node instance is identified by its associated instance-identifier.
 
 : FORMAT: CBOR sequence of CBOR maps of instance-identifier, instance-value
 
-: The message payload of Media-Type 'application/yang-instances+cbor-seq' is encoded using a CBOR sequence.
+: The message payload of Media Type 'application/yang-instances+cbor-seq' is encoded using a CBOR sequence.
   Each item within this CBOR sequence contains a CBOR map carrying an instance-identifier and associated instance-value.
   Instance-identifiers are encoded using the rules defined in {{Section
   6.13.1 of -yang-cbor}}, instance-values are encoded using the rules
@@ -347,20 +347,20 @@ application/yang-instances+cbor-seq:
   The reference SID applying to the instance-value is provided by the
   SID in the instance-identifier.
 
-: When present in an iPATCH request payload, this Media-Type carry a list of data node instances to be replaced, created, or deleted.
+: When present in an iPATCH request payload, this Media Type carry a list of data node instances to be replaced, created, or deleted.
   For each data node instance D, for which the instance-identifier is the same as a data node instance I, in the targeted datastore resource: the value of D replaces the value of I.  When the value of D is null, the data node instance I is removed.  When the targeted datastore resource does not contain a data node instance with the same instance-identifier as D, a new instance is created with the same instance-identifier and value as D (unless the value of D is null).
 
 
-The different Media-Type usages are summarized in the table below:
+The different Media Type usages are summarized in the table below:
 
-| Method         | Resource     | Media-Type                           |
+| Method         | Resource     | Media Type                           |
 | FETCH request  | datastore    | application/yang-identifiers+cbor-seq |
 | FETCH response | datastore    | application/yang-instances+cbor-seq   |
 | iPATCH request | datastore    | application/yang-instances+cbor-seq   |
 | GET response   | event stream | application/yang-instances+cbor-seq   |
 | POST request   | rpc, action  | application/yang-instances+cbor-seq   |
 | POST response  | rpc, action  | application/yang-instances+cbor-seq   |
-{: #tbl-mt-uses align="left" title="Summary of Media-Type Usages"}
+{: #tbl-mt-uses align="left" title="Summary of Media Type Usages"}
 
 ## Unified datastore {#unified-datastore}
 
@@ -563,7 +563,7 @@ CoAP iPATCH method {{RFC8132}}.
 
 There are no query parameters for the iPATCH method.
 
-The processing of the iPATCH command is specified by Media-Type application/yang-instances+cbor-seq.
+The processing of the iPATCH command is specified by Media Type application/yang-instances+cbor-seq.
 In summary, if the CBOR patch payload contains a data node instance that is not present
 in the target, this instance is added. If the target contains the specified instance,
 the content of this instance is replaced with the value of the payload.
